@@ -1,160 +1,63 @@
-# Arquitectura de Computadoras - TPs Integrados
+# Arquitectura de Computadoras — Procesador RISC-V (RV32I) en FPGA
 
-🎯 **Repositorio de Trabajos Prácticos de Arquitectura de Computadoras**
-
-Este repositorio contiene una serie de 3 trabajos prácticos integrados que construyen progresivamente un sistema completo desde componentes básicos hasta un procesador RISC-V funcional.
-
-## 🚀 Descripción General
-
-### Estructura Progresiva
-1. **TP1 - ALU**: Unidad Aritmético-Lógica con operaciones básicas
-2. **TP2 - UART**: Comunicación serie + Integración con ALU
-3. **TP3 - CPU RISC-V**: Procesador completo + ALU + UART
-
-### Tecnologías
-- **HDL**: Verilog
-- **Simulación**: ModelSim/Vivado/Icarus Verilog
-- **FPGA**: Compatible con Xilinx/Intel/Lattice
-- **ISA**: RISC-V RV32I
-
-## 📁 Estructura del Repositorio
-
-```
-├── TP1-ALU/           # Unidad Aritmético-Lógica
-├── TP2-UART/          # Comunicación Serie + ALU
-├── TP3-CPU-RISCV/     # Procesador RISC-V Completo
-├── docs/              # Documentación detallada
-├── common/            # Componentes compartidos
-└── scripts/           # Scripts de automatización
-```
-
-## 🎯 Objetivos de Aprendizaje
-
-- **Diseño Digital**: Implementación de circuitos digitales complejos
-- **HDL**: Programación en Verilog/SystemVerilog
-- **Arquitectura**: Comprensión de arquitecturas de procesadores
-- **Comunicación**: Protocolos de comunicación serie
-- **Integración**: Desarrollo modular e integración de sistemas
-- **RISC-V**: Implementación de arquitectura RISC-V
-
-## 🏁 Quick Start
-
-### Prerrequisitos
-```bash
-# Herramientas necesarias
-- Git
-- Simulador Verilog (ModelSim, Vivado, Icarus)
-- Editor de texto/IDE
-- FPGA toolkit (opcional, para síntesis)
-```
-
-### Clonar el repositorio
-```bash
-git clone https://github.com/tu-usuario/arquitectura-computadoras.git
-cd arquitectura-computadoras
-```
-
-### Ejecutar simulaciones
-```bash
-# TP1 - ALU
-cd TP1-ALU
-./scripts/simulate.sh
-
-# TP2 - UART + ALU
-cd ../TP2-UART  
-./scripts/simulate.sh
-
-# TP3 - CPU completo
-cd ../TP3-CPU-RISCV
-./scripts/simulate.sh
-```
-
-## 📋 Estado del Proyecto
-
-### TP1 - ALU ✅
-- [x] Operaciones aritméticas (ADD, SUB, MUL, DIV)
-- [x] Operaciones lógicas (AND, OR, XOR, NOT)
-- [x] Operaciones de desplazamiento (SLL, SRL, SRA)
-- [x] Operaciones de comparación (EQ, LT, GT)
-- [x] Testbench completo
-- [x] Documentación
-
-### TP2 - UART 🚧
-- [ ] Módulo UART TX
-- [ ] Módulo UART RX  
-- [ ] Integración con ALU
-- [ ] Protocolo de comunicación
-- [ ] Testing
-
-### TP3 - CPU RISC-V 📋
-- [ ] Datapath design
-- [ ] Control Unit
-- [ ] Instruction Memory
-- [ ] Register File
-- [ ] Integración completa
-- [ ] Programas de prueba
-
-## 🔧 Desarrollo
-
-### Estructura de Branches
-- `main`: Código estable y funcional
-- `tp1-dev`: Desarrollo TP1
-- `tp2-dev`: Desarrollo TP2  
-- `tp3-dev`: Desarrollo TP3
-- `feature/nombre`: Features específicas
-
-### Convenciones de Commits
-```
-[TP1] Add ALU basic operations
-[TP2] Integrate UART with ALU module  
-[TP3] Implement RISC-V instruction fetch
-```
-
-### Testing
-Cada TP incluye:
-- Testbenches unitarios
-- Testbenches de integración
-- Scripts de automatización
-- Reportes de coverage
-
-## 📚 Documentación
-
-- [📖 TP1 - ALU Documentation](./docs/TP1-ALU.md)
-- [📖 TP2 - UART Documentation](./docs/TP2-UART.md)
-- [📖 TP3 - CPU Documentation](./docs/TP3-CPU-RISCV.md)
-
-## 🎓 Recursos de Aprendizaje
-
-### RISC-V
-- [RISC-V Instruction Set Manual](https://riscv.org/specifications/)
-- [RISC-V Assembly Programming](https://github.com/riscv/riscv-asm-manual)
-
-### Verilog
-- [Verilog Tutorial - ASIC World](https://www.asic-world.com/verilog/index.html)
-- [Verilog by Example](https://www.doulos.com/knowhow/verilog/)
-
-### UART
-- [UART Protocol Guide](https://www.analog.com/en/analog-dialogue/articles/uart-a-hardware-communication-protocol.html)
-
-## 👥 Contribución
-
-1. Fork del repositorio
-2. Crear branch para feature: `git checkout -b feature/nueva-caracteristica`
-3. Commit cambios: `git commit -am 'Add nueva caracteristica'`
-4. Push al branch: `git push origin feature/nueva-caracteristica`
-5. Crear Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
-
-## 📞 Contacto
-
-- **Estudiantes**: [Ezequiel Matias Landaeta,David Aguero]
-- **Email**: ezequiel.landaeta@unc.edu.ar,david.aguero@unc.edu.ar
-- **Universidad**: [Universidad Nacional de Córdoba]
-- **Materia**: Arquitectura de Computadoras
+Repositorio de los Trabajos Prácticos de **Arquitectura de Computadoras** (*Universidad Nacional de Córdoba*), integrando desde bloques digitales fundamentales hasta un **procesador RISC-V (RV32I) segmentado de 5 etapas** con **Debug Unit por UART**, sintetizado y validado en una FPGA **Digilent Nexys 4 (Xilinx Artix-7)** a **90 MHz**.
 
 ---
 
-*Desarrollado como parte del curso de Arquitectura de Computadoras*
+## Trabajos Prácticos
+
+| TP | Descripción | Rama / Ubicación | Estado |
+| :---: | :--- | :--- | :---: |
+| **TP1** | **ALU** — Unidad Aritmético-Lógica parametrizable y testbenches en Verilog. | Rama [`tp1-dev`](https://github.com/TheRabbitt/arquitectura-de-computadoras/tree/tp1-dev) | Completado |
+| **TP2** | **UART + ALU** — Controlador serie TX/RX con generador de baudios integrado a la ALU. | Rama [`tp2-dev`](https://github.com/TheRabbitt/arquitectura-de-computadoras/tree/tp2-dev) | Completado |
+| **TP3** | **CPU RISC-V RV32I** — Pipeline de 5 etapas, *Forwarding/Hazards*, Memorias Dual-Port BRAM, Debug Unit UART y suite Python (ensamblador, GUI, CLI y juego RPG sobre FPGA). | [`TP3-CPU-RISCV/`](./TP3-CPU-RISCV/README.md) (`main`) | Completado |
+
+---
+
+## Destacado: TP3 — Procesador RISC-V RV32I en FPGA
+
+Todo el detalle técnico, protocolo binario UART, instrucciones de síntesis/simulación y uso del software se encuentra en [**`TP3-CPU-RISCV/README.md`**](./TP3-CPU-RISCV/README.md).
+
+- **Hardware (Verilog sintetizable):** 33 instrucciones RV32I, pipeline de 5 etapas (`IF`, `ID`, `EX`, `MEM`, `WB`), resolución de *data/load-use/control hazards* por hardware, memorias Dual-Port inferidas en BRAM (`RAMB36E1`) y control `RUN`/`STEP` por *clock-enable* sin intervenir el reloj.
+- **Implementación en FPGA (Artix-7):** Cierre de timing a **90 MHz** mediante `MMCME2_BASE` + `BUFG` (**0 failing endpoints** en Vivado) y diagnóstico en tiempo real sobre los 16 LEDs de la Digilent Nexys 4.
+- **Verificación:** 23 testbenches unitarios y de integración + pruebas en hardware real.
+- **Software de PC (Python):** Ensamblador RV32I propio, cliente UART binario (`115200 8N1`), depurador gráfico (Tkinter), CLI interactiva y un juego RPG cuya lógica de combate corre directamente en código máquina RISC-V dentro de la FPGA.
+
+---
+
+## Inicio Rápido (TP3)
+
+```bash
+git clone https://github.com/TheRabbitt/arquitectura-de-computadoras.git
+cd arquitectura-de-computadoras/TP3-CPU-RISCV
+
+# Instalar dependencia serial para el software de PC
+pip install -r sw/requirements.txt
+
+# Lanzar la interfaz gráfica de depuración (reemplazar COM7 por el puerto de la FPGA)
+python sw/main.py --port COM7
+
+# O ejecutar el juego RPG interactivo sobre el procesador RISC-V en la FPGA
+python sw/juego_rpg.py --port COM7
+```
+
+---
+
+## Tecnologías Utilizadas
+
+- **HDL:** Verilog-2001 (sintetizable para Xilinx Artix-7)
+- **EDA & Simulación:** Xilinx Vivado (`xvlog`, `xelab`, `xsim`, Timing Signoff)
+- **Hardware:** Digilent Nexys 4 (`xc7a100tcsg324-1`) — USB-UART FT2232HQ
+- **Software:** Python 3 (`pyserial`, `tkinter`)
+
+---
+
+## Autores
+
+- **Ezequiel Matías Landaeta** — `ezequiel.landaeta@unc.edu.ar`
+- **David Agüero** — `david.aguero@unc.edu.ar`
+- **Institución:** Universidad Nacional de Córdoba — *Arquitectura de Computadoras*
+
+## Licencia
+
+Este proyecto está bajo la licencia MIT — ver el archivo [LICENSE](./LICENSE) para más detalles.

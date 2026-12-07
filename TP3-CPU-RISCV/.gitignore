@@ -7,6 +7,7 @@ build/
 *.log
 *.str
 *.rpt
+*.sch
 *.bit
 *.ltx
 *.dcp
